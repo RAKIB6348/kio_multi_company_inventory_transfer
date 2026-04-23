@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- 🔍 Search view -->
+    <record id="view_inter_company_transfer_search" model="ir.ui.view">
+        <field name="name">inter.company.transfer.search</field>
+        <field name="model">inter.company.transfer</field>
+        <field name="arch" type="xml">
+            <search string="Inter Company Transfers">
+                <!-- quick search fields -->
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="dest_company_id"/>
+                <field name="src_location_id"/>
+                <field name="dest_location_id"/>
+                <field name="schedule_date"/>
+
+                <!-- Status filters -->
+                <filter name="filter_active"
+                        string="Active"
+                        domain="[('active', '=', True)]"/>
+                <filter name="filter_archived"
+                        string="Archived"
+                        domain="[('active', '=', False)]"/>
+
+                <separator/>
+
+                <!-- filters -->
+                <filter name="my_company_from"
+                        string="My Company From"
+                        domain="[('company_id', '=', company_id)]"/>
+                <filter name="my_company_to"
+                        string="My Company To"
+                        domain="[('dest_company_id', '=', company_id)]"/>
+
+                <!-- group by -->
+                <group expand="0" string="Group By">
+                    <filter name="group_company_from"
+                            string="Company From"
+                            context="{'group_by': 'company_id'}"/>
+                    <filter name="group_company_to"
+                            string="Company To"
+                            context="{'group_by': 'dest_company_id'}"/>
+                    <filter name="group_schedule_date"
+                            string="Schedule Date"
+                            context="{'group_by': 'schedule_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="view_inter_company_transfer_tree" model="ir.ui.view">
+        <field name="name">inter.company.transfer.tree</field>
+        <field name="model">inter.company.transfer</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" decoration-bf="1"/>
+                <field name="company_id"/>
+                <field name="dest_company_id"/>
+                <field name="src_location_id"/>
+                <field name="dest_location_id"/>
+                <field name="schedule_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_inter_company_transfer_form" model="ir.ui.view">
+        <field name="name">inter.company.transfer.form</field>
+        <field name="model">inter.company.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Inter Company Transfer">
+                <header>
+                     <button name="action_check_availability"
+                        type="object"
+                        string="Check Availability"
+                        class="btn-primary"
+                        invisible="state != 'draft'"/>
+                    <!-- IN PROGRESS: Show Confirm -->
+                    <button name="action_confirm"
+                            type="object"
+                            string="Confirm"
+                            class="btn-success"
+                            invisible="state != 'in_progress'"/>
+
+                    <button name="action_validate"
+                        type="object"
+                        string="Validate"
+                        class="btn-primary"
+                        invisible="state != 'confirmed'"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,confirmed,posted"/>
+                </header>
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <!-- 📊 Stat button box -->
+                    <div class="o_button_box" name="button_box">
+                        <button name="action_view_inventory_movements"
+                                type="object"
+                                class="oe_stat_button">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="picking_ids" widget="statinfo"/>
+                                </span>
+<!--                                <span class="o_stat_text">Inventory Movements</span>-->
+                            </div>
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="company_id" required="1"/>
+                            <field name="src_location_id" required="1"/>
+                            <field name="schedule_date" required="1"/>
+                            <field name="internal_notes" />
+                        </group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="dest_company_id" required="1"/>
+                            <field name="dest_location_id" required="1"/>
+                        </group>
+                    </group>
+                    <!-- Lines table like screenshot -->
+                    <field name="line_ids">
+                        <tree editable="bottom">
+                            <field name="product_id"/>
+                            <field name="product_uom_id"/>
+                            <field name="qty_available"/>
+                            <field name="qty_to_transfer"/>
+                            <field name="qty_reserved"/>
+                            <field name="qty_done"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_inter_company_transfer" model="ir.actions.act_window">
+        <field name="name">Inter Company Transfers</field>
+        <field name="res_model">inter.company.transfer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_inter_company_transfer_root"
+              name="Multi Company Transfer"
+              parent="stock.menu_stock_root"
+              action="action_inter_company_transfer"/>
+</odoo>

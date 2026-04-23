@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inter_company_transfer_user,access_inter_company_transfer_user,model_inter_company_transfer,base.group_user,1,1,1,1
+access_inter_company_transfer_line_user,access_inter_company_transfer_line_user,model_inter_company_transfer_line,base.group_user,1,1,1,1

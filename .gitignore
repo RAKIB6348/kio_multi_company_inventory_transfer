@@ -1,0 +1,17 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Odoo specific (optional but useful)
+*.log
+*.sqlite3
+
+# VS Code / PyCharm
+.vscode/
+.idea/
+
+# Mac/Linux junk
+.DS_Store
+Thumbs.db

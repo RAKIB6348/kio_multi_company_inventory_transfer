@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_inter_company_transfer" model="ir.sequence">
+        <field name="name">Inter Company Transfer Sequence</field>
+        <field name="code">inter.company.transfer</field>
+        <field name="prefix">MULTI-INV-TRANS/%(year)s/</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
